@@ -1,0 +1,42 @@
+<Project>
+  <Import Project="eng/Versions.props" />
+
+  <!-- Language and quality -->
+  <PropertyGroup>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+    <!-- PDBs inside the DLLs: stack traces in logs always have line numbers, with no extra files to ship. -->
+    <DebugType>embedded</DebugType>
+    <Deterministic>true</Deterministic>
+    <ContinuousIntegrationBuild Condition="'$(CI)' == 'true' or '$(GITHUB_ACTIONS)' == 'true' or '$(TF_BUILD)' == 'true'">true</ContinuousIntegrationBuild>
+  </PropertyGroup>
+
+  <!-- Open-source package metadata (shown on nuget.org). Change LeapRepositoryUrl once, when the repository exists. -->
+  <PropertyGroup>
+    <LeapRepositoryUrl Condition="'$(LeapRepositoryUrl)' == ''">https://github.com/OWNER/leap</LeapRepositoryUrl>
+    <Authors>Nagarajan Thiyagarajan</Authors>
+    <Company>Leap contributors</Company>
+    <Product>Leap</Product>
+    <Copyright>Copyright (c) 2026 Nagarajan Thiyagarajan and Leap contributors. MIT License.</Copyright>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageRequireLicenseAcceptance>false</PackageRequireLicenseAcceptance>
+    <PackageProjectUrl>$(LeapRepositoryUrl)</PackageProjectUrl>
+    <RepositoryUrl>$(LeapRepositoryUrl)</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageReleaseNotes>See CHANGELOG.md: $(LeapRepositoryUrl)/blob/main/CHANGELOG.md</PackageReleaseNotes>
+    <PackageTags>upgrade;migration;deprecated;roslyn;analyzer;privacy;offline</PackageTags>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+    <!-- No separate .snupkg: PDBs are embedded (DebugType above) and SourceLink maps them to the exact commit. -->
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(IsPackable)' != 'false'">
+    <None Include="$(MSBuildThisFileDirectory)README.md" Pack="true" PackagePath="\" Visible="false" />
+    <None Include="$(MSBuildThisFileDirectory)LICENSE" Pack="true" PackagePath="\" Visible="false" />
+    <None Include="$(MSBuildThisFileDirectory)THIRD-PARTY-NOTICES.md" Pack="true" PackagePath="\" Visible="false" />
+  </ItemGroup>
+</Project>

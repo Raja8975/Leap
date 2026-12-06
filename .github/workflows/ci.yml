@@ -1,0 +1,57 @@
+# Build, test and pack on every push and pull request. Needs no secrets.
+# Tip: pin each action to a full commit SHA (with the version as a comment) once the repository is public.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0          # full history: SourceLink records the commit in every binary
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - name: Privacy guard (no network code in Leap)
+        if: runner.os == 'Linux'
+        run: |
+          if grep -rnE "HttpClient|WebClient|WebRequest\.Create|TcpClient|UdpClient|new Socket\(|HttpWebRequest" src/ --include=*.cs; then
+            echo "::error::Network API found in src/. Leap Phase 1 must stay offline (see PRIVACY.md)."
+            exit 1
+          fi
+
+      - name: Secret guard (no keys or certificates committed)
+        if: runner.os == 'Linux'
+        run: |
+          if git ls-files | grep -iE "\.(pfx|p12|snk|pem|key)$|(^|/)\.env$"; then
+            echo "::error::A key or certificate file is committed. Remove it and rotate the secret."
+            exit 1
+          fi
+
+      - run: dotnet restore Leap.slnx
+      - run: dotnet build Leap.slnx -c Release --no-restore -p:LeapPreRelease=ci.${{ github.run_number }}
+      - run: dotnet test Leap.slnx -c Release --no-build --logger "trx;LogFileName=results.trx"
+
+      - name: Pack
+        if: runner.os == 'Linux'
+        run: dotnet pack Leap.slnx -c Release --no-build -o artifacts/packages -p:LeapPreRelease=ci.${{ github.run_number }}
+
+      - uses: actions/upload-artifact@v4
+        if: runner.os == 'Linux'
+        with:
+          name: packages
+          path: artifacts/packages/*.nupkg

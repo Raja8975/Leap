@@ -1,0 +1,30 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Leap.Core/Leap.Core.csproj" />
+    <Project Path="src/Leap.Engine/Leap.Engine.csproj" />
+    <Project Path="src/Leap.Analyzers/Leap.Analyzers.csproj" />
+    <Project Path="src/Leap.Cli/Leap.Cli.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Leap.Tests/Leap.Tests.csproj" />
+  </Folder>
+  <Folder Name="/rules/">
+    <File Path="rules/leap.rules.json" />
+    <File Path="rules/team.rules.json" />
+  </Folder>
+  <Folder Name="/eng/">
+    <File Path="eng/Versions.props" />
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Packages.props" />
+    <File Path="global.json" />
+  </Folder>
+  <Folder Name="/docs/">
+    <File Path="README.md" />
+    <File Path="CHANGELOG.md" />
+    <File Path="VERSIONING.md" />
+    <File Path="PRIVACY.md" />
+    <File Path="SECURITY.md" />
+    <File Path="CONTRIBUTING.md" />
+    <File Path="RELEASING.md" />
+  </Folder>
+</Solution>

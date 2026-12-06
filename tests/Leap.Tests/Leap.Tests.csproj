@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" PrivateAssets="all" />
+  </ItemGroup>
+
+  <!-- Tests use the engine library directly (not the command-line exe), through the same interfaces any host uses. -->
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Leap.Core\Leap.Core.csproj" />
+    <ProjectReference Include="..\..\src\Leap.Engine\Leap.Engine.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\..\rules\leap.rules.json" CopyToOutputDirectory="PreserveNewest" Link="leap.rules.json" />
+  </ItemGroup>
+
+</Project>

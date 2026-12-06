@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "1.0",
+  "rules": [
+    {
+      "id": "TEAM001",
+      "kind": "member-replaced",
+      "member": "GetStringSync",
+      "containingType": "MyCompany.Http.LegacyClient",
+      "matchByNameWhenUnresolved": true,
+      "message": "Team standard: LegacyClient.GetStringSync blocks a thread.",
+      "suggestion": "await _http.GetStringAsync(url, ct) via IHttpClientFactory",
+      "safety": "behaviour-change"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The "leap" command: dotnet tool install -g Leap.Tool ; leap scan. A thin host over Leap.Engine. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <!-- Runs on .NET 8 (LTS) and .NET 10 (LTS): installs on any machine or CI agent with either. -->
+    <TargetFrameworks>net8.0;net10.0</TargetFrameworks>
+    <AssemblyName>leap</AssemblyName>
+    <RootNamespace>Leap.Cli</RootNamespace>
+    <PackAsTool>true</PackAsTool>
+    <ToolCommandName>leap</ToolCommandName>
+    <PackageId>Leap.Tool</PackageId>
+    <Description>Leap command-line scanner. Scans a whole solution locally: no network calls, no telemetry, no API key.</Description>
+    <PackageTags>$(PackageTags);dotnet-tool;cli</PackageTags>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Leap.Engine\Leap.Engine.csproj" />
+  </ItemGroup>
+
+</Project>

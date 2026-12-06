@@ -1,0 +1,67 @@
+{
+  // Terminal > Run Task… (Ctrl+Shift+B runs "build"). Every task works offline after the first restore.
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "build",
+      "detail": "Build the whole solution (Debug)",
+      "type": "process",
+      "command": "dotnet",
+      "args": ["build", "${workspaceFolder}/Leap.slnx", "/property:GenerateFullPaths=true", "/consoleloggerparameters:NoSummary"],
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "test",
+      "detail": "Run all unit tests",
+      "type": "process",
+      "command": "dotnet",
+      "args": ["test", "${workspaceFolder}/Leap.slnx"],
+      "group": { "kind": "test", "isDefault": true },
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "test: watch",
+      "detail": "Re-run tests on every save",
+      "type": "process",
+      "command": "dotnet",
+      "args": ["watch", "test", "--project", "${workspaceFolder}/tests/Leap.Tests"],
+      "isBackground": true,
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "pack",
+      "detail": "Create the Leap and Leap.Tool packages in artifacts/packages (local feed for the sample)",
+      "type": "process",
+      "command": "dotnet",
+      "args": ["pack", "${workspaceFolder}/Leap.slnx", "-c", "Release", "-o", "${workspaceFolder}/artifacts/packages"],
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "leap: scan sample",
+      "detail": "Run leap scan on samples/Orders and print the report",
+      "type": "process",
+      "command": "dotnet",
+      "args": ["run", "--project", "${workspaceFolder}/src/Leap.Cli", "-f", "net10.0", "--", "scan", "${workspaceFolder}/samples/Orders"],
+      "problemMatcher": []
+    },
+    {
+      "label": "leap: scan sample (SARIF)",
+      "detail": "Write artifacts/leap.sarif; open it with the SARIF Viewer for clickable results",
+      "type": "process",
+      "command": "dotnet",
+      "args": ["run", "--project", "${workspaceFolder}/src/Leap.Cli", "-f", "net10.0", "--", "scan", "${workspaceFolder}/samples/Orders",
+               "--format", "sarif", "--out", "${workspaceFolder}/artifacts/leap.sarif"],
+      "problemMatcher": []
+    },
+    {
+      "label": "sample: build with Leap",
+      "detail": "Pack Leap, then build the sample so the analyzer reports in the Problems panel",
+      "type": "process",
+      "command": "dotnet",
+      "args": ["build", "${workspaceFolder}/samples/Orders/Orders.slnx", "/property:GenerateFullPaths=true"],
+      "dependsOn": ["pack"],
+      "problemMatcher": "$msCompile"
+    }
+  ]
+}

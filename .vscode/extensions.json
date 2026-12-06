@@ -1,0 +1,10 @@
+{
+  // VS Code offers to install these when you open the Leap folder.
+  "recommendations": [
+    "ms-dotnettools.csdevkit",        // C# Dev Kit: solution explorer, Test Explorer, debugging (.NET 10 support)
+    "ms-dotnettools.csharp",          // C# language support (installed with C# Dev Kit)
+    "editorconfig.editorconfig",      // applies .editorconfig formatting rules
+    "ms-sarifvscode.sarif-viewer",    // opens Leap's SARIF reports with clickable file/line links
+    "github.vscode-github-actions"    // edit and check .github/workflows
+  ]
+}

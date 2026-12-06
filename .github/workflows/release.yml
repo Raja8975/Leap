@@ -1,0 +1,68 @@
+# Publishes Leap to nuget.org when a version tag (v1.2.3 or v1.2.3-preview.1) is pushed.
+# Uses nuget.org Trusted Publishing: NO long-lived API key is stored anywhere.
+# One-time setup: see RELEASING.md (nuget.org policy, NUGET_USER, environment "nuget" with reviewers).
+name: release
+
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: read
+
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - name: Version from tag
+        id: v
+        run: |
+          tag="${GITHUB_REF_NAME#v}"
+          prefix="${tag%%-*}"
+          pre=""; [[ "$tag" == *-* ]] && pre="${tag#*-}"
+          expected=$(sed -n 's:.*<LeapMajor>\(.*\)</LeapMajor>.*:\1:p' eng/Versions.props).$(sed -n 's:.*<LeapMinor>\(.*\)</LeapMinor>.*:\1:p' eng/Versions.props).$(sed -n 's:.*<LeapPatch>\(.*\)</LeapPatch>.*:\1:p' eng/Versions.props)
+          if [ "$prefix" != "$expected" ]; then echo "::error::Tag $tag does not match eng/Versions.props ($expected)."; exit 1; fi
+          echo "version=$tag" >> "$GITHUB_OUTPUT"
+          echo "pre=$pre" >> "$GITHUB_OUTPUT"
+
+      - run: dotnet build Leap.slnx -c Release "-p:LeapPreRelease=${{ steps.v.outputs.pre }}"
+      - run: dotnet test Leap.slnx -c Release --no-build
+      - run: dotnet pack Leap.slnx -c Release --no-build -o artifacts/packages "-p:LeapPreRelease=${{ steps.v.outputs.pre }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: packages
+          path: artifacts/packages/*.nupkg
+
+  publish:
+    needs: pack
+    runs-on: ubuntu-latest
+    environment: nuget            # required reviewers approve every release
+    permissions:
+      contents: read
+      id-token: write             # lets GitHub issue the OIDC token that nuget.org trusts
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: packages
+          path: packages
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: NuGet login (OIDC → short-lived key, valid about 1 hour)
+        id: login
+        uses: NuGet/login@v1
+        with:
+          user: ${{ secrets.NUGET_USER }}   # nuget.org profile name, not a key
+
+      - name: Push to nuget.org
+        run: dotnet nuget push "packages/*.nupkg" --api-key "${{ steps.login.outputs.NUGET_API_KEY }}" --source https://api.nuget.org/v3/index.json --skip-duplicate

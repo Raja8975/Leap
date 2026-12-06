@@ -1,0 +1,39 @@
+{
+  // Run and Debug (F5). Breakpoints work in Leap.Cli, Leap.Engine and Leap.Core.
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Leap: scan sample (debug)",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build",
+      "program": "${workspaceFolder}/src/Leap.Cli/bin/Debug/net10.0/leap.dll",
+      "args": ["scan", "${workspaceFolder}/samples/Orders", "--verbose", "--log", "${workspaceFolder}/artifacts/leap.log"],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "stopAtEntry": false
+    },
+    {
+      "name": "Leap: scan a folder you choose (debug)",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build",
+      "program": "${workspaceFolder}/src/Leap.Cli/bin/Debug/net10.0/leap.dll",
+      "args": ["scan", "${input:folder}", "--verbose"],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Leap: --version",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build",
+      "program": "${workspaceFolder}/src/Leap.Cli/bin/Debug/net10.0/leap.dll",
+      "args": ["--version"],
+      "console": "integratedTerminal"
+    }
+  ],
+  "inputs": [
+    { "id": "folder", "type": "promptString", "description": "Solution folder to scan", "default": "${workspaceFolder}/samples/Orders" }
+  ]
+}

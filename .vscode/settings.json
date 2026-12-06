@@ -1,0 +1,16 @@
+{
+  // Open Leap.slnx automatically (C# Dev Kit).
+  "dotnet.defaultSolution": "Leap.slnx",
+
+  "editor.formatOnSave": true,
+  "[csharp]": { "editor.defaultFormatter": "ms-dotnettools.csharp" },
+  "files.trimTrailingWhitespace": true,
+  "files.insertFinalNewline": true,
+
+  // Keep build output out of the explorer and search.
+  "files.exclude": { "**/bin": true, "**/obj": true },
+  "search.exclude": { "**/bin": true, "**/obj": true, "artifacts/**": true, "**/node_modules": true },
+
+  // Leap's JSON files allow comments in examples; tell VS Code which files are JSON.
+  "files.associations": { "*.rules.json": "json", "leap.json": "json" }
+}

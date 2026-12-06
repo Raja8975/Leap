@@ -1,0 +1,14 @@
+{
+  "name": "orders-client",
+  "private": true,
+  "dependencies": {
+    "jquery": "3.4.1",
+    "angular": "1.8.2",
+    "react": "18.2.0",
+    "react-dom": "18.2.0"
+  },
+  "devDependencies": {
+    "tslint": "6.1.3",
+    "react-scripts": "5.0.1"
+  }
+}

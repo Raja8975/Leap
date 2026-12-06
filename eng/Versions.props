@@ -1,0 +1,25 @@
+<Project>
+  <!--
+    THE ONE PLACE TO CHANGE LEAP'S VERSION (policy: VERSIONING.md).
+
+    Release:      set LeapMajor/Minor/Patch, tag the commit vX.Y.Z; the release workflow packs with -p:LeapPreRelease= (empty).
+    Preview:      LeapPreRelease = preview.1, rc.1 …
+    CI builds:    dotnet pack -p:LeapPreRelease=ci.$(BuildNumber)   (never edit this file per build)
+
+    The informational version also gets "+<commit>" automatically (SourceLink), so every
+    binary, log and report says exactly which source it came from.
+  -->
+  <PropertyGroup>
+    <LeapMajor>0</LeapMajor>
+    <LeapMinor>1</LeapMinor>
+    <LeapPatch>0</LeapPatch>
+    <LeapPreRelease Condition="'$(LeapPreRelease)' == ''">dev</LeapPreRelease>
+
+    <VersionPrefix>$(LeapMajor).$(LeapMinor).$(LeapPatch)</VersionPrefix>
+    <VersionSuffix>$(LeapPreRelease)</VersionSuffix>
+
+    <!-- AssemblyVersion changes only with MAJOR.MINOR, so hosts (Visual Studio) do not see a "new" assembly on every patch. -->
+    <AssemblyVersion>$(LeapMajor).$(LeapMinor).0.0</AssemblyVersion>
+    <FileVersion>$(VersionPrefix).0</FileVersion>
+  </PropertyGroup>
+</Project>

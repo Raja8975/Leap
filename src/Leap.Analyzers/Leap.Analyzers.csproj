@@ -1,0 +1,49 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    The "Leap" NuGet package developers install. Works wherever NuGet analyzers work:
+      - Visual Studio 2022 (Community, Professional, Enterprise; 17.0 and later) and Visual Studio 2026
+      - JetBrains Rider, VS Code with C# Dev Kit
+      - dotnet build / msbuild (.NET 6 SDK and later) on any CI server
+      - SDK-style and classic .NET Framework projects (PackageReference or packages.config)
+    Built against Roslyn 4.0 (the version in Visual Studio 2022 17.0) so the oldest VS 2022 can load it.
+  -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <EnforceExtendedAnalyzerRules>true</EnforceExtendedAnalyzerRules>
+    <IsRoslynComponent>true</IsRoslynComponent>
+
+    <PackageId>Leap</PackageId>
+    <Description>Leap: finds upgrade breaks, errors and security issues in .NET solutions (C#, Razor, Blazor, Web Forms, HTML, CSS, JavaScript/TypeScript, Angular, AngularJS, React, SQL Server, NuGet and npm) and shows the fix inline. Runs 100% locally: no network, no API key.</Description>
+    <PackageTags>$(PackageTags);razor;blazor;html;css;javascript;typescript;angular;angularjs;react;sql-server;npm</PackageTags>
+    <DevelopmentDependency>true</DevelopmentDependency>
+    <IncludeBuildOutput>false</IncludeBuildOutput>
+    <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
+    <NoWarn>$(NoWarn);NU5128;RS2008;RS1038</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Pinned to Roslyn 4.0.1 on purpose (VersionOverride beats the central version used by the CLI). Raising it raises the minimum Visual Studio. -->
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" VersionOverride="4.0.1" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp.Workspaces" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.CodeAnalysis.Analyzers" PrivateAssets="all" />
+  </ItemGroup>
+
+  <!-- Share Leap.Core source (rules, config, text rules, versions) so the analyzer is a single DLL with no extra dependencies. -->
+  <ItemGroup>
+    <Compile Include="..\Leap.Core\*.cs" LinkBase="Core" />
+    <EmbeddedResource Include="..\..\rules\leap.rules.json" LogicalName="Leap.Analyzers.leap.rules.json" />
+  </ItemGroup>
+
+  <!-- Package layout -->
+  <ItemGroup>
+    <None Include="$(OutputPath)\$(AssemblyName).dll" Pack="true" PackagePath="analyzers/dotnet/cs" Visible="false" />
+    <None Include="build\Leap.props" Pack="true" PackagePath="build\Leap.props" />
+    <None Include="build\Leap.props" Pack="true" PackagePath="buildTransitive\Leap.props" />
+    <None Include="tools\install.ps1" Pack="true" PackagePath="tools\install.ps1" />
+    <None Include="tools\uninstall.ps1" Pack="true" PackagePath="tools\uninstall.ps1" />
+    <None Include="..\..\rules\leap.rules.json" Pack="true" PackagePath="rules\leap.rules.json" />
+  </ItemGroup>
+
+</Project>

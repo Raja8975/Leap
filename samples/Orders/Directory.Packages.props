@@ -1,0 +1,6 @@
+<Project>
+  <!-- The sample is a normal customer solution: it keeps versions in its own .csproj files, not Leap's central list. -->
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>false</ManagePackageVersionsCentrally>
+  </PropertyGroup>
+</Project>

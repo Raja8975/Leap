@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "1.0",
+  "rules": [
+    "rules/team.rules.json"
+  ],
+  "disabled": [],
+  "severity": {
+    "LEAP301": "error",
+    "LEAP305": "warning",
+    "LEAP410": "warning",
+    "LEAP320": "warning",
+    "LEAP321": "info"
+  },
+  "failOn": "required",
+  "exclude": [
+    "/Migrations/",
+    "/wwwroot/lib/"
+  ],
+  "report": {
+    "format": "text"
+  },
+  "privacy": {
+    "network": "off",
+    "telemetry": false
+  },
+  "log": {
+    "timestampFormat": "dd-MM-yyyy HH:mm:ss",
+    "timeZone": "local"
+  }
+}

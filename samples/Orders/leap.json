@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "1.0",
+  "disabled": [],
+  "severity": {
+    "LEAP301": "warning",
+    "LEAP305": "warning",
+    "LEAP410": "warning"
+  },
+  "failOn": "required",
+  "exclude": [
+    "/Migrations/"
+  ],
+  "report": {
+    "format": "text"
+  },
+  "privacy": {
+    "network": "off",
+    "telemetry": false
+  }
+}

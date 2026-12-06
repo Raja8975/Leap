@@ -1,0 +1,20 @@
+bin/
+obj/
+artifacts/
+.vs/
+*.user
+*.sarif
+TestResults/
+*.trx
+leap.log
+leap-error-*.log
+
+# Secrets must never be committed (Leap needs none to run; releases use Trusted Publishing)
+*.pfx
+*.p12
+*.snk
+*.pem
+*.key
+.env
+.env.*
+**/secrets.json

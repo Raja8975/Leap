@@ -1,0 +1,1365 @@
+{
+  "schemaVersion": "1.1",
+  "rules": [
+    {
+      "id": "LEAP410",
+      "kind": "package-replaced",
+      "package": "Microsoft.AspNetCore.Mvc.Versioning",
+      "replacement": "Asp.Versioning.Mvc",
+      "message": "Microsoft.AspNetCore.Mvc.Versioning is deprecated. Replace it with Asp.Versioning.Mvc.",
+      "safety": "required",
+      "docs": "https://github.com/dotnet/aspnet-api-versioning"
+    },
+    {
+      "id": "LEAP410",
+      "kind": "package-replaced",
+      "package": "Microsoft.AspNetCore.Mvc.Versioning.ApiExplorer",
+      "replacement": "Asp.Versioning.Mvc.ApiExplorer",
+      "message": "Microsoft.AspNetCore.Mvc.Versioning.ApiExplorer is deprecated. Replace it with Asp.Versioning.Mvc.ApiExplorer.",
+      "safety": "required",
+      "docs": "https://github.com/dotnet/aspnet-api-versioning"
+    },
+    {
+      "id": "LEAP410",
+      "kind": "package-replaced",
+      "package": "System.Data.SqlClient",
+      "replacement": "Microsoft.Data.SqlClient",
+      "message": "System.Data.SqlClient is deprecated. Replace it with Microsoft.Data.SqlClient.",
+      "safety": "conditional",
+      "docs": "https://learn.microsoft.com/sql/connect/ado-net/introduction-microsoft-data-sqlclient-namespace"
+    },
+    {
+      "id": "LEAP411",
+      "kind": "package-version",
+      "package": "Newtonsoft.Json",
+      "belowVersion": "13.0.1",
+      "message": "Newtonsoft.Json below 13.0.1 can be crashed by deeply nested JSON (CVE-2024-21907).",
+      "suggestion": "Upgrade Newtonsoft.Json to 13.0.1 or later.",
+      "safety": "required",
+      "docs": "https://github.com/advisories/GHSA-5crp-9r3c-p9vr"
+    },
+    {
+      "id": "LEAP412",
+      "kind": "package-replaced",
+      "ecosystem": "nuget",
+      "package": "WindowsAzure.Storage",
+      "replacement": "Azure.Storage.Blobs / Azure.Storage.Queues / Azure.Data.Tables",
+      "message": "WindowsAzure.Storage is deprecated and no longer gets fixes. Replace it with Azure.Storage.Blobs / Azure.Storage.Queues / Azure.Data.Tables.",
+      "safety": "behaviour-change",
+      "docs": "https://learn.microsoft.com/azure/storage/blobs/storage-quickstart-blobs-dotnet"
+    },
+    {
+      "id": "LEAP412",
+      "kind": "package-replaced",
+      "ecosystem": "nuget",
+      "package": "Microsoft.Azure.Storage.Blob",
+      "replacement": "Azure.Storage.Blobs",
+      "message": "Microsoft.Azure.Storage.Blob is deprecated and no longer gets fixes. Replace it with Azure.Storage.Blobs.",
+      "safety": "behaviour-change",
+      "docs": "https://learn.microsoft.com/azure/storage/blobs/storage-quickstart-blobs-dotnet"
+    },
+    {
+      "id": "LEAP412",
+      "kind": "package-replaced",
+      "ecosystem": "nuget",
+      "package": "Microsoft.Azure.ServiceBus",
+      "replacement": "Azure.Messaging.ServiceBus",
+      "message": "Microsoft.Azure.ServiceBus is deprecated and no longer gets fixes. Replace it with Azure.Messaging.ServiceBus.",
+      "safety": "behaviour-change",
+      "docs": "https://learn.microsoft.com/azure/service-bus-messaging/service-bus-migration-guide"
+    },
+    {
+      "id": "LEAP412",
+      "kind": "package-replaced",
+      "ecosystem": "nuget",
+      "package": "Microsoft.Azure.DocumentDB.Core",
+      "replacement": "Microsoft.Azure.Cosmos",
+      "message": "Microsoft.Azure.DocumentDB.Core is deprecated and no longer gets fixes. Replace it with Microsoft.Azure.Cosmos.",
+      "safety": "behaviour-change",
+      "docs": "https://learn.microsoft.com/azure/cosmos-db/nosql/migrate-dotnet-v3"
+    },
+    {
+      "id": "LEAP430",
+      "kind": "package-version",
+      "ecosystem": "nuget",
+      "package": "jQuery",
+      "belowVersion": "3.5.0",
+      "message": "jQuery below 3.5.0 has cross-site scripting flaws in its HTML handling (CVE-2020-11022, CVE-2020-11023).",
+      "suggestion": "Upgrade jQuery to 3.5.0 or later (check plugins with jQuery Migrate).",
+      "safety": "required",
+      "docs": "https://nvd.nist.gov/vuln/detail/CVE-2020-11022",
+      "before": "<script src=\"https://code.jquery.com/jquery-3.4.1.min.js\"></script>",
+      "after": "<script src=\"https://code.jquery.com/jquery-3.7.1.min.js\" integrity=\"sha384-...\" crossorigin=\"anonymous\"></script>"
+    },
+    {
+      "id": "LEAP432",
+      "kind": "package-version",
+      "ecosystem": "nuget",
+      "package": "bootstrap",
+      "belowVersion": "3.4.1",
+      "message": "Bootstrap below 3.4.1 has a cross-site scripting flaw in tooltips and popovers (CVE-2019-8331).",
+      "suggestion": "Upgrade Bootstrap to 3.4.1 or later.",
+      "safety": "required",
+      "docs": "https://nvd.nist.gov/vuln/detail/CVE-2019-8331"
+    },
+    {
+      "id": "LEAP432",
+      "kind": "package-version",
+      "ecosystem": "nuget",
+      "package": "bootstrap",
+      "fromVersion": "4.0.0",
+      "belowVersion": "4.3.1",
+      "message": "Bootstrap 4 below 4.3.1 has a cross-site scripting flaw in tooltips and popovers (CVE-2019-8331).",
+      "suggestion": "Upgrade Bootstrap to 4.3.1 or later.",
+      "safety": "required",
+      "docs": "https://nvd.nist.gov/vuln/detail/CVE-2019-8331"
+    },
+    {
+      "id": "LEAP430",
+      "kind": "package-version",
+      "ecosystem": "npm",
+      "package": "jquery",
+      "belowVersion": "3.5.0",
+      "message": "jQuery below 3.5.0 has cross-site scripting flaws in its HTML handling (CVE-2020-11022, CVE-2020-11023).",
+      "suggestion": "Upgrade jQuery to 3.5.0 or later (check plugins with jQuery Migrate).",
+      "safety": "required",
+      "docs": "https://nvd.nist.gov/vuln/detail/CVE-2020-11022"
+    },
+    {
+      "id": "LEAP432",
+      "kind": "package-version",
+      "ecosystem": "npm",
+      "package": "bootstrap",
+      "belowVersion": "3.4.1",
+      "message": "Bootstrap below 3.4.1 has a cross-site scripting flaw in tooltips and popovers (CVE-2019-8331).",
+      "suggestion": "Upgrade Bootstrap to 3.4.1 or later.",
+      "safety": "required",
+      "docs": "https://nvd.nist.gov/vuln/detail/CVE-2019-8331"
+    },
+    {
+      "id": "LEAP432",
+      "kind": "package-version",
+      "ecosystem": "npm",
+      "package": "bootstrap",
+      "fromVersion": "4.0.0",
+      "belowVersion": "4.3.1",
+      "message": "Bootstrap 4 below 4.3.1 has a cross-site scripting flaw in tooltips and popovers (CVE-2019-8331).",
+      "suggestion": "Upgrade Bootstrap to 4.3.1 or later.",
+      "safety": "required",
+      "docs": "https://nvd.nist.gov/vuln/detail/CVE-2019-8331"
+    },
+    {
+      "id": "LEAP420",
+      "kind": "package-replaced",
+      "ecosystem": "npm",
+      "package": "angular",
+      "replacement": "@angular/core",
+      "message": "AngularJS (the 'angular' package) reached end of life in January 2022 and gets no security fixes.",
+      "suggestion": "Plan a migration to Angular (or another supported framework); keep AngularJS isolated meanwhile.",
+      "safety": "required",
+      "docs": "https://docs.angularjs.org/misc/version-support-status"
+    },
+    {
+      "id": "LEAP421",
+      "kind": "package-replaced",
+      "ecosystem": "npm",
+      "package": "@angular/http",
+      "replacement": "@angular/common/http",
+      "message": "@angular/http was removed in Angular 8.",
+      "suggestion": "Use HttpClient from @angular/common/http.",
+      "safety": "required",
+      "docs": "https://angular.dev/guide/http"
+    },
+    {
+      "id": "LEAP422",
+      "kind": "package-replaced",
+      "ecosystem": "npm",
+      "package": "tslint",
+      "replacement": "eslint",
+      "message": "TSLint is deprecated and unmaintained.",
+      "suggestion": "Move to ESLint with typescript-eslint (Angular: angular-eslint).",
+      "safety": "behaviour-change",
+      "docs": "https://github.com/palantir/tslint"
+    },
+    {
+      "id": "LEAP423",
+      "kind": "package-replaced",
+      "ecosystem": "npm",
+      "package": "protractor",
+      "replacement": "Playwright / Cypress",
+      "message": "Protractor reached end of life in 2023.",
+      "suggestion": "Move end-to-end tests to Playwright, Cypress or WebdriverIO.",
+      "safety": "behaviour-change",
+      "docs": "https://github.com/angular/protractor"
+    },
+    {
+      "id": "LEAP424",
+      "kind": "package-replaced",
+      "ecosystem": "npm",
+      "package": "node-sass",
+      "replacement": "sass",
+      "message": "node-sass (LibSass) is deprecated and lags behind Sass features.",
+      "suggestion": "Replace node-sass with the 'sass' package (Dart Sass).",
+      "safety": "conditional",
+      "docs": "https://sass-lang.com/blog/libsass-is-deprecated/"
+    },
+    {
+      "id": "LEAP425",
+      "kind": "package-replaced",
+      "ecosystem": "npm",
+      "package": "request",
+      "replacement": "native fetch / axios",
+      "message": "The 'request' package is deprecated and unmaintained.",
+      "suggestion": "Use the built-in fetch (Node 18+) or a maintained client such as axios.",
+      "safety": "behaviour-change",
+      "docs": "https://github.com/request/request/issues/3142"
+    },
+    {
+      "id": "LEAP426",
+      "kind": "package-replaced",
+      "ecosystem": "npm",
+      "package": "react-scripts",
+      "replacement": "Vite or a React framework",
+      "message": "Create React App (react-scripts) is deprecated.",
+      "suggestion": "Migrate the build to Vite, or to a framework such as Next.js.",
+      "safety": "behaviour-change",
+      "docs": "https://react.dev/blog/2025/02/14/sunsetting-create-react-app"
+    },
+    {
+      "id": "LEAP427",
+      "kind": "package-replaced",
+      "ecosystem": "npm",
+      "package": "enzyme",
+      "replacement": "@testing-library/react",
+      "message": "Enzyme has no official adapter for React 18 or later.",
+      "suggestion": "Move component tests to React Testing Library.",
+      "safety": "behaviour-change",
+      "docs": "https://testing-library.com/docs/react-testing-library/intro/"
+    },
+    {
+      "id": "LEAP428",
+      "kind": "package-replaced",
+      "ecosystem": "npm",
+      "package": "@angular/flex-layout",
+      "replacement": "CSS flexbox / grid",
+      "message": "@angular/flex-layout is deprecated and no longer published for new Angular versions.",
+      "suggestion": "Use CSS flexbox/grid, or the Angular CDK layout utilities.",
+      "safety": "behaviour-change",
+      "docs": "https://github.com/angular/flex-layout"
+    },
+    {
+      "id": "LEAP431",
+      "kind": "package-version",
+      "ecosystem": "npm",
+      "package": "lodash",
+      "belowVersion": "4.17.21",
+      "message": "lodash below 4.17.21 has a command injection flaw in template (CVE-2021-23337).",
+      "suggestion": "Upgrade lodash to 4.17.21 or later.",
+      "safety": "required",
+      "docs": "https://nvd.nist.gov/vuln/detail/CVE-2021-23337"
+    },
+    {
+      "id": "LEAP433",
+      "kind": "package-version",
+      "ecosystem": "npm",
+      "package": "moment",
+      "belowVersion": "2.29.4",
+      "message": "moment below 2.29.4 has a regular expression denial-of-service flaw (CVE-2022-31129); moment is also in maintenance mode.",
+      "suggestion": "Upgrade to 2.29.4+ now; for new code consider date-fns, Luxon or Day.js.",
+      "safety": "required",
+      "docs": "https://nvd.nist.gov/vuln/detail/CVE-2022-31129"
+    },
+    {
+      "id": "LEAP301",
+      "kind": "member-replaced",
+      "member": "AddVersionedApiExplorer",
+      "containingType": "Microsoft.Extensions.DependencyInjection.IServiceCollectionExtensions",
+      "matchByNameWhenUnresolved": true,
+      "message": "AddVersionedApiExplorer() was removed. Chain .AddApiExplorer(...) after AddApiVersioning(...).AddMvc().",
+      "suggestion": "builder.Services.AddApiVersioning(o => { ... }).AddMvc().AddApiExplorer(o => { ... });",
+      "safety": "required",
+      "docs": "https://github.com/dotnet/aspnet-api-versioning/wiki",
+      "before": "builder.Services.AddVersionedApiExplorer(o => o.GroupNameFormat = \"'v'VVV\");",
+      "after": "builder.Services.AddApiVersioning()\n    .AddMvc()\n    .AddApiExplorer(o => o.GroupNameFormat = \"'v'VVV\");"
+    },
+    {
+      "id": "LEAP305",
+      "kind": "namespace-moved",
+      "from": "Microsoft.AspNetCore.Mvc.Versioning",
+      "to": "Asp.Versioning",
+      "message": "Namespace moved: use 'Asp.Versioning'.",
+      "safety": "equivalent",
+      "before": "using Microsoft.AspNetCore.Mvc.Versioning;",
+      "after": "using Asp.Versioning;"
+    },
+    {
+      "id": "LEAP305",
+      "kind": "namespace-moved",
+      "from": "Microsoft.AspNetCore.Mvc.ApiExplorer",
+      "to": "Asp.Versioning.ApiExplorer",
+      "message": "IApiVersionDescriptionProvider moved: use 'Asp.Versioning.ApiExplorer'.",
+      "safety": "conditional"
+    },
+    {
+      "id": "LEAP320",
+      "kind": "member-replaced",
+      "member": "BinaryFormatter",
+      "containingType": "System.Runtime.Serialization.Formatters.Binary",
+      "matchByNameWhenUnresolved": true,
+      "message": "BinaryFormatter throws at runtime since .NET 9. Use System.Text.Json or another safe serializer.",
+      "suggestion": "JsonSerializer.Serialize(value) / JsonSerializer.Deserialize<T>(json)",
+      "safety": "behaviour-change",
+      "docs": "https://learn.microsoft.com/dotnet/standard/serialization/binaryformatter-security-guide",
+      "before": "var formatter = new BinaryFormatter();\nformatter.Serialize(stream, order);",
+      "after": "await JsonSerializer.SerializeAsync(stream, order);"
+    },
+    {
+      "id": "LEAP321",
+      "kind": "member-replaced",
+      "member": "Create",
+      "containingType": "System.Net.WebRequest",
+      "matchByNameWhenUnresolved": false,
+      "message": "WebRequest is obsolete (SYSLIB0014). Use HttpClient, ideally through IHttpClientFactory.",
+      "suggestion": "var response = await httpClient.GetAsync(url, ct);",
+      "safety": "behaviour-change",
+      "docs": "https://learn.microsoft.com/dotnet/fundamentals/syslib-diagnostics/syslib0014",
+      "before": "var request = WebRequest.Create(url);\nusing var response = request.GetResponse();",
+      "after": "using var response = await httpClient.GetAsync(url, ct);"
+    },
+    {
+      "id": "LEAP501",
+      "kind": "text-pattern",
+      "languages": [
+        "razor"
+      ],
+      "pattern": "(?m)^[ \\t]*@helper\\s+\\w+",
+      "message": "@helper is not supported in ASP.NET Core Razor.",
+      "suggestion": "Use a local function in @functions { }, a partial view or a Tag Helper.",
+      "safety": "required",
+      "docs": "https://learn.microsoft.com/aspnet/core/mvc/views/razor"
+    },
+    {
+      "id": "LEAP502",
+      "kind": "text-pattern",
+      "languages": [
+        "razor"
+      ],
+      "pattern": "\\bHtml\\s*\\.\\s*(?:Render)?Action\\s*\\(",
+      "message": "Html.Action / Html.RenderAction do not exist in ASP.NET Core.",
+      "suggestion": "Turn the child action into a View Component: @await Component.InvokeAsync(\"Name\").",
+      "safety": "required",
+      "docs": "https://learn.microsoft.com/aspnet/core/mvc/views/view-components"
+    },
+    {
+      "id": "LEAP503",
+      "kind": "text-pattern",
+      "languages": [
+        "razor"
+      ],
+      "pattern": "@(?:Styles|Scripts)\\.Render\\s*\\(",
+      "message": "Styles.Render / Scripts.Render (System.Web.Optimization) do not exist in ASP.NET Core.",
+      "suggestion": "Use <link>/<script> tags with asp-append-version=\"true\" and bundle at build time.",
+      "safety": "required",
+      "docs": "https://learn.microsoft.com/aspnet/core/client-side/bundling-and-minification"
+    },
+    {
+      "id": "LEAP504",
+      "kind": "text-pattern",
+      "languages": [
+        "razor"
+      ],
+      "pattern": "\\bHtml\\s*\\.\\s*(?:Render)?Partial\\s*\\(",
+      "message": "Html.Partial / Html.RenderPartial render synchronously and can deadlock in ASP.NET Core.",
+      "suggestion": "Use <partial name=\"...\" /> or @await Html.PartialAsync(\"...\").",
+      "safety": "behaviour-change",
+      "docs": "https://learn.microsoft.com/aspnet/core/mvc/views/partial",
+      "before": "@Html.Partial(\"_Nav\")",
+      "after": "<partial name=\"_Nav\" />"
+    },
+    {
+      "id": "LEAP505",
+      "kind": "html-element",
+      "element": "environment",
+      "when": {
+        "names": ""
+      },
+      "message": "The 'names' attribute of the environment Tag Helper is obsolete.",
+      "suggestion": "Rename names=\"...\" to include=\"...\".",
+      "safety": "equivalent",
+      "docs": "https://learn.microsoft.com/aspnet/core/mvc/views/tag-helpers/built-in/environment-tag-helper"
+    },
+    {
+      "id": "LEAP506",
+      "kind": "text-pattern",
+      "languages": [
+        "razor",
+        "csharp"
+      ],
+      "pattern": "\\.IsAjaxRequest\\s*\\(",
+      "message": "Request.IsAjaxRequest() does not exist in ASP.NET Core.",
+      "suggestion": "Check the header instead: Request.Headers[\"X-Requested-With\"] == \"XMLHttpRequest\".",
+      "safety": "required",
+      "docs": "https://learn.microsoft.com/aspnet/core/migration/mvc"
+    },
+    {
+      "id": "LEAP510",
+      "kind": "text-pattern",
+      "languages": [
+        "razor",
+        "csharp"
+      ],
+      "pattern": "\\bIUriHelper\\b",
+      "message": "IUriHelper was renamed NavigationManager in Blazor.",
+      "suggestion": "@inject NavigationManager Navigation",
+      "safety": "required",
+      "docs": "https://learn.microsoft.com/aspnet/core/blazor/fundamentals/navigation"
+    },
+    {
+      "id": "LEAP511",
+      "kind": "text-pattern",
+      "languages": [
+        "webforms"
+      ],
+      "pattern": "(?i)<%@\\s*(?:Page|Control|Master)\\b",
+      "message": "ASP.NET Web Forms pages do not run on .NET (Core); this page needs a migration plan to move off .NET Framework.",
+      "suggestion": "Plan the move to Razor Pages or Blazor; keep it on .NET Framework 4.8 meanwhile.",
+      "safety": "conditional",
+      "docs": "https://learn.microsoft.com/dotnet/architecture/blazor-for-web-forms-developers/"
+    },
+    {
+      "id": "LEAP520",
+      "kind": "html-element",
+      "element": "center|font|big|strike|tt|basefont",
+      "message": "Presentational HTML element is obsolete.",
+      "suggestion": "Use CSS instead (text-align, font-*, text-decoration).",
+      "safety": "conditional",
+      "docs": "https://html.spec.whatwg.org/multipage/obsolete.html"
+    },
+    {
+      "id": "LEAP521",
+      "kind": "html-element",
+      "element": "frame|frameset|noframes|applet",
+      "message": "Frames and applets are not supported in HTML5 or current browsers.",
+      "suggestion": "Use normal page layout, an <iframe> where truly needed, or a JavaScript component.",
+      "safety": "required",
+      "docs": "https://html.spec.whatwg.org/multipage/obsolete.html"
+    },
+    {
+      "id": "LEAP522",
+      "kind": "html-element",
+      "element": "marquee|blink",
+      "message": "<marquee> and <blink> are non-standard.",
+      "suggestion": "Use a CSS animation (and respect prefers-reduced-motion).",
+      "safety": "behaviour-change",
+      "docs": "https://html.spec.whatwg.org/multipage/obsolete.html"
+    },
+    {
+      "id": "LEAP523",
+      "kind": "html-element",
+      "element": "*",
+      "when": {
+        "bgcolor": ""
+      },
+      "message": "The bgcolor attribute is obsolete.",
+      "suggestion": "Use CSS background-color.",
+      "safety": "conditional",
+      "docs": "https://html.spec.whatwg.org/multipage/obsolete.html"
+    },
+    {
+      "id": "LEAP524",
+      "kind": "html-element",
+      "element": "meta",
+      "when": {
+        "http-equiv": "(?i)^\\s*x-ua-compatible\\s*$"
+      },
+      "message": "X-UA-Compatible targets Internet Explorer, which is retired.",
+      "suggestion": "Remove the meta tag.",
+      "safety": "equivalent",
+      "docs": "https://learn.microsoft.com/lifecycle/announcements/internet-explorer-11-support-end-dates"
+    },
+    {
+      "id": "LEAP530",
+      "kind": "text-pattern",
+      "languages": [
+        "css"
+      ],
+      "pattern": "(?i)(?:\\bfilter\\s*:\\s*progid:|-ms-filter\\s*:)",
+      "message": "IE-only filter (progid / -ms-filter) has no effect in current browsers.",
+      "suggestion": "Remove it, or use standard CSS filter / opacity.",
+      "safety": "equivalent",
+      "docs": "https://developer.mozilla.org/docs/Web/CSS/filter"
+    },
+    {
+      "id": "LEAP531",
+      "kind": "text-pattern",
+      "languages": [
+        "css"
+      ],
+      "pattern": "(?i)\\bexpression\\s*\\(",
+      "message": "CSS expression() ran script in old Internet Explorer and is not supported anywhere now.",
+      "suggestion": "Replace with plain CSS (calc(), media queries) or JavaScript.",
+      "safety": "required",
+      "docs": "https://learn.microsoft.com/previous-versions/windows/internet-explorer/ie-developer/compatibility/ms537634(v=vs.85)"
+    },
+    {
+      "id": "LEAP532",
+      "kind": "text-pattern",
+      "languages": [
+        "css"
+      ],
+      "pattern": "(?i)\\bbehavior\\s*:\\s*url\\s*\\(",
+      "message": "CSS behavior: url(*.htc) only worked in old Internet Explorer.",
+      "suggestion": "Remove it; use standard CSS or JavaScript for the effect.",
+      "safety": "equivalent",
+      "docs": "https://developer.mozilla.org/docs/Web/CSS"
+    },
+    {
+      "id": "LEAP533",
+      "kind": "text-pattern",
+      "languages": [
+        "css"
+      ],
+      "pattern": "(?:/deep/|>>>|::ng-deep)",
+      "message": "Deep selectors (/deep/, >>>, ::ng-deep) are deprecated.",
+      "suggestion": "Prefer component inputs, CSS custom properties, or global styles for the child component.",
+      "safety": "behaviour-change",
+      "docs": "https://angular.dev/guide/components/styling"
+    },
+    {
+      "id": "LEAP534",
+      "kind": "text-pattern",
+      "languages": [
+        "css"
+      ],
+      "pattern": "(?i)\\bword-break\\s*:\\s*break-word",
+      "message": "word-break: break-word is deprecated.",
+      "suggestion": "Use overflow-wrap: anywhere (or word-break: normal plus overflow-wrap).",
+      "safety": "conditional",
+      "docs": "https://developer.mozilla.org/docs/Web/CSS/word-break"
+    },
+    {
+      "id": "LEAP535",
+      "kind": "text-pattern",
+      "languages": [
+        "css"
+      ],
+      "pattern": "(?i)(?<![-\\w])clip\\s*:\\s*rect\\s*\\(",
+      "message": "The CSS clip property is deprecated.",
+      "suggestion": "Use clip-path (e.g. clip-path: inset(...)).",
+      "safety": "conditional",
+      "docs": "https://developer.mozilla.org/docs/Web/CSS/clip"
+    },
+    {
+      "id": "LEAP540",
+      "kind": "text-pattern",
+      "languages": [
+        "script",
+        "html",
+        "razor",
+        "webforms"
+      ],
+      "pattern": "\\.live\\s*\\(",
+      "message": ".live() was removed in jQuery 1.9.",
+      "suggestion": "$(document).on(\"event\", \"selector\", handler)",
+      "safety": "required",
+      "docs": "https://api.jquery.com/live/"
+    },
+    {
+      "id": "LEAP541",
+      "kind": "text-pattern",
+      "languages": [
+        "script",
+        "html",
+        "razor",
+        "webforms"
+      ],
+      "pattern": "(?:\\$|\\bjQuery)\\.browser\\b",
+      "message": "jQuery.browser was removed in jQuery 1.9.",
+      "suggestion": "Use feature detection instead of browser sniffing.",
+      "safety": "required",
+      "docs": "https://api.jquery.com/jQuery.browser/"
+    },
+    {
+      "id": "LEAP542",
+      "kind": "text-pattern",
+      "languages": [
+        "script",
+        "html",
+        "razor",
+        "webforms"
+      ],
+      "pattern": "(?:\\$|\\bjQuery)\\([^)]*\\)\\.size\\s*\\(\\s*\\)",
+      "message": ".size() was removed in jQuery 3.0.",
+      "suggestion": "Use .length",
+      "safety": "required",
+      "docs": "https://jquery.com/upgrade-guide/3.0/"
+    },
+    {
+      "id": "LEAP543",
+      "kind": "text-pattern",
+      "languages": [
+        "script",
+        "html",
+        "razor",
+        "webforms"
+      ],
+      "pattern": "\\.andSelf\\s*\\(",
+      "message": ".andSelf() was removed in jQuery 3.0.",
+      "suggestion": "Use .addBack()",
+      "safety": "required",
+      "docs": "https://jquery.com/upgrade-guide/3.0/"
+    },
+    {
+      "id": "LEAP544",
+      "kind": "text-pattern",
+      "languages": [
+        "script",
+        "html",
+        "razor",
+        "webforms"
+      ],
+      "pattern": "\\.(?:delegate|undelegate|unbind)\\s*\\(",
+      "message": ".delegate() / .undelegate() / .unbind() are deprecated since jQuery 3.0.",
+      "suggestion": "Use .on() / .off()",
+      "safety": "conditional",
+      "docs": "https://jquery.com/upgrade-guide/3.0/"
+    },
+    {
+      "id": "LEAP545",
+      "kind": "text-pattern",
+      "languages": [
+        "script",
+        "html",
+        "razor",
+        "webforms"
+      ],
+      "pattern": "(?:\\$|\\bjQuery)\\.parseJSON\\s*\\(",
+      "message": "jQuery.parseJSON is deprecated since jQuery 3.0.",
+      "suggestion": "JSON.parse(text)",
+      "safety": "equivalent",
+      "docs": "https://jquery.com/upgrade-guide/3.0/"
+    },
+    {
+      "id": "LEAP546",
+      "kind": "text-pattern",
+      "languages": [
+        "script",
+        "html",
+        "razor",
+        "webforms"
+      ],
+      "pattern": "\\)\\s*\\.(?:success|error)\\s*\\(\\s*function\\b",
+      "message": ".success() / .error() callbacks were removed (jQuery 3.0 jqXHR, AngularJS 1.6 $http).",
+      "suggestion": "Use .then() (or .done() / .fail() for jQuery).",
+      "safety": "required",
+      "docs": "https://jquery.com/upgrade-guide/3.0/"
+    },
+    {
+      "id": "LEAP430",
+      "kind": "script-library",
+      "library": "jquery",
+      "belowVersion": "3.5.0",
+      "message": "jQuery below 3.5.0 has cross-site scripting flaws in its HTML handling (CVE-2020-11022, CVE-2020-11023).",
+      "suggestion": "Reference jQuery 3.5.0 or later (check plugins with jQuery Migrate).",
+      "safety": "required",
+      "docs": "https://nvd.nist.gov/vuln/detail/CVE-2020-11022"
+    },
+    {
+      "id": "LEAP432",
+      "kind": "script-library",
+      "library": "bootstrap",
+      "belowVersion": "3.4.1",
+      "message": "Bootstrap below 3.4.1 has a cross-site scripting flaw in tooltips and popovers (CVE-2019-8331).",
+      "suggestion": "Reference Bootstrap 3.4.1 or later.",
+      "safety": "required",
+      "docs": "https://nvd.nist.gov/vuln/detail/CVE-2019-8331"
+    },
+    {
+      "id": "LEAP432",
+      "kind": "script-library",
+      "library": "bootstrap",
+      "fromVersion": "4.0.0",
+      "belowVersion": "4.3.1",
+      "message": "Bootstrap 4 below 4.3.1 has a cross-site scripting flaw in tooltips and popovers (CVE-2019-8331).",
+      "suggestion": "Reference Bootstrap 4.3.1 or later.",
+      "safety": "required",
+      "docs": "https://nvd.nist.gov/vuln/detail/CVE-2019-8331"
+    },
+    {
+      "id": "LEAP550",
+      "kind": "script-library",
+      "library": "angularjs",
+      "belowVersion": "2.0.0",
+      "message": "AngularJS 1.x reached end of life in January 2022 and gets no security fixes.",
+      "suggestion": "Plan a migration to Angular (or another supported framework).",
+      "safety": "required",
+      "docs": "https://docs.angularjs.org/misc/version-support-status"
+    },
+    {
+      "id": "LEAP550",
+      "kind": "script-library",
+      "library": "angular.js",
+      "belowVersion": "2.0.0",
+      "message": "AngularJS 1.x reached end of life in January 2022 and gets no security fixes.",
+      "suggestion": "Plan a migration to Angular (or another supported framework).",
+      "safety": "required",
+      "docs": "https://docs.angularjs.org/misc/version-support-status"
+    },
+    {
+      "id": "LEAP550",
+      "kind": "script-library",
+      "library": "angular",
+      "belowVersion": "2.0.0",
+      "message": "AngularJS 1.x reached end of life in January 2022 and gets no security fixes.",
+      "suggestion": "Plan a migration to Angular (or another supported framework).",
+      "safety": "required",
+      "docs": "https://docs.angularjs.org/misc/version-support-status"
+    },
+    {
+      "id": "LEAP551",
+      "kind": "html-element",
+      "element": "*",
+      "when": {
+        "ng-app": ""
+      },
+      "message": "This page bootstraps an AngularJS app (ng-app); AngularJS is end of life.",
+      "suggestion": "Plan a migration to Angular; meanwhile keep AngularJS on 1.8.x.",
+      "safety": "conditional",
+      "docs": "https://docs.angularjs.org/misc/version-support-status"
+    },
+    {
+      "id": "LEAP551",
+      "kind": "html-element",
+      "element": "*",
+      "when": {
+        "data-ng-app": ""
+      },
+      "message": "This page bootstraps an AngularJS app (data-ng-app); AngularJS is end of life.",
+      "suggestion": "Plan a migration to Angular; meanwhile keep AngularJS on 1.8.x.",
+      "safety": "conditional",
+      "docs": "https://docs.angularjs.org/misc/version-support-status"
+    },
+    {
+      "id": "LEAP552",
+      "kind": "text-pattern",
+      "languages": [
+        "script"
+      ],
+      "pattern": "\\bangular\\s*\\.\\s*module\\s*\\(",
+      "message": "AngularJS module code: AngularJS is end of life.",
+      "suggestion": "Plan a migration to Angular.",
+      "safety": "conditional",
+      "docs": "https://docs.angularjs.org/misc/version-support-status"
+    },
+    {
+      "id": "LEAP560",
+      "kind": "text-pattern",
+      "languages": [
+        "script"
+      ],
+      "pattern": "from\\s+['\\\"]@angular/http['\\\"]",
+      "message": "@angular/http was removed in Angular 8.",
+      "suggestion": "import { HttpClient } from '@angular/common/http';",
+      "safety": "required",
+      "docs": "https://angular.dev/guide/http"
+    },
+    {
+      "id": "LEAP561",
+      "kind": "text-pattern",
+      "languages": [
+        "script"
+      ],
+      "files": [
+        ".ts"
+      ],
+      "pattern": "\\bReflectiveInjector\\b",
+      "message": "ReflectiveInjector is deprecated (since Angular 5) and removed in later versions.",
+      "suggestion": "Injector.create({ providers: [...] })",
+      "safety": "required",
+      "docs": "https://angular.dev/api/core/Injector"
+    },
+    {
+      "id": "LEAP562",
+      "kind": "text-pattern",
+      "languages": [
+        "script"
+      ],
+      "files": [
+        ".ts"
+      ],
+      "pattern": "\\bRenderer\\b(?![2F])",
+      "message": "Renderer was replaced by Renderer2.",
+      "suggestion": "Inject Renderer2 instead.",
+      "safety": "required",
+      "docs": "https://angular.dev/api/core/Renderer2"
+    },
+    {
+      "id": "LEAP563",
+      "kind": "text-pattern",
+      "languages": [
+        "script"
+      ],
+      "files": [
+        ".ts"
+      ],
+      "pattern": "\\bentryComponents\\b",
+      "message": "entryComponents is no longer needed with Ivy (Angular 9+).",
+      "suggestion": "Remove entryComponents.",
+      "safety": "equivalent",
+      "docs": "https://angular.dev/reference/releases"
+    },
+    {
+      "id": "LEAP564",
+      "kind": "text-pattern",
+      "languages": [
+        "script"
+      ],
+      "files": [
+        ".ts"
+      ],
+      "pattern": "\\bComponentFactoryResolver\\b",
+      "message": "ComponentFactoryResolver is deprecated (Angular 13+).",
+      "suggestion": "viewContainerRef.createComponent(MyComponent)",
+      "safety": "conditional",
+      "docs": "https://angular.dev/api/core/ViewContainerRef"
+    },
+    {
+      "id": "LEAP565",
+      "kind": "text-pattern",
+      "languages": [
+        "script"
+      ],
+      "files": [
+        ".ts"
+      ],
+      "pattern": "\\bCanLoad\\b",
+      "message": "CanLoad is deprecated in favour of CanMatch.",
+      "suggestion": "Use a CanMatch guard (canMatch: [...]).",
+      "safety": "conditional",
+      "docs": "https://angular.dev/api/router/CanMatchFn"
+    },
+    {
+      "id": "LEAP566",
+      "kind": "text-pattern",
+      "languages": [
+        "script"
+      ],
+      "files": [
+        ".ts"
+      ],
+      "pattern": "\\bHttpClientModule\\b",
+      "message": "HttpClientModule is deprecated (Angular 18+).",
+      "suggestion": "provideHttpClient() in your app config / providers.",
+      "safety": "conditional",
+      "docs": "https://angular.dev/guide/http/setup"
+    },
+    {
+      "id": "LEAP567",
+      "kind": "text-pattern",
+      "languages": [
+        "script"
+      ],
+      "files": [
+        ".ts"
+      ],
+      "pattern": "\\bTestBed\\.get\\s*\\(",
+      "message": "TestBed.get() is deprecated since Angular 9.",
+      "suggestion": "TestBed.inject(Service)",
+      "safety": "conditional",
+      "docs": "https://angular.dev/api/core/testing/TestBed"
+    },
+    {
+      "id": "LEAP568",
+      "kind": "text-pattern",
+      "languages": [
+        "script"
+      ],
+      "files": [
+        ".spec.ts"
+      ],
+      "pattern": "\\basync\\(\\(\\)\\s*=>",
+      "message": "The async() test helper was replaced by waitForAsync().",
+      "suggestion": "beforeEach(waitForAsync(() => { ... }))",
+      "safety": "required",
+      "docs": "https://angular.dev/api/core/testing/waitForAsync"
+    },
+    {
+      "id": "LEAP570",
+      "kind": "text-pattern",
+      "languages": [
+        "script"
+      ],
+      "pattern": "\\bReactDOM\\.render\\s*\\(",
+      "message": "ReactDOM.render was removed in React 19.",
+      "suggestion": "createRoot(container).render(<App />) from 'react-dom/client'",
+      "safety": "required",
+      "docs": "https://react.dev/blog/2024/04/25/react-19-upgrade-guide",
+      "before": "ReactDOM.render(<App />, document.getElementById('root'));",
+      "after": "import { createRoot } from 'react-dom/client';\ncreateRoot(document.getElementById('root')).render(<App />);"
+    },
+    {
+      "id": "LEAP571",
+      "kind": "text-pattern",
+      "languages": [
+        "script"
+      ],
+      "pattern": "\\bReactDOM\\.hydrate\\s*\\(",
+      "message": "ReactDOM.hydrate was removed in React 19.",
+      "suggestion": "hydrateRoot(container, <App />) from 'react-dom/client'",
+      "safety": "required",
+      "docs": "https://react.dev/blog/2024/04/25/react-19-upgrade-guide"
+    },
+    {
+      "id": "LEAP572",
+      "kind": "text-pattern",
+      "languages": [
+        "script"
+      ],
+      "pattern": "\\bunmountComponentAtNode\\s*\\(",
+      "message": "unmountComponentAtNode was removed in React 19.",
+      "suggestion": "root.unmount()",
+      "safety": "required",
+      "docs": "https://react.dev/blog/2024/04/25/react-19-upgrade-guide"
+    },
+    {
+      "id": "LEAP573",
+      "kind": "text-pattern",
+      "languages": [
+        "script"
+      ],
+      "pattern": "\\bfindDOMNode\\s*\\(",
+      "message": "findDOMNode was removed in React 19.",
+      "suggestion": "Use a ref (useRef / createRef) on the element.",
+      "safety": "required",
+      "docs": "https://react.dev/blog/2024/04/25/react-19-upgrade-guide"
+    },
+    {
+      "id": "LEAP574",
+      "kind": "text-pattern",
+      "languages": [
+        "script"
+      ],
+      "pattern": "\\b(?:componentWillMount|componentWillReceiveProps|componentWillUpdate)\\s*\\(",
+      "message": "Legacy lifecycle method (componentWillMount / componentWillReceiveProps / componentWillUpdate) is unsafe.",
+      "suggestion": "Move logic to componentDidMount / componentDidUpdate / getDerivedStateFromProps, or to hooks.",
+      "safety": "behaviour-change",
+      "docs": "https://react.dev/reference/react/Component#unsafe_componentwillmount"
+    },
+    {
+      "id": "LEAP575",
+      "kind": "text-pattern",
+      "languages": [
+        "script"
+      ],
+      "pattern": "\\bReact\\.PropTypes\\b",
+      "message": "React.PropTypes was removed in React 16.",
+      "suggestion": "import PropTypes from 'prop-types' (or use TypeScript types).",
+      "safety": "required",
+      "docs": "https://legacy.reactjs.org/blog/2017/04/07/react-v15.5.0.html"
+    },
+    {
+      "id": "LEAP576",
+      "kind": "text-pattern",
+      "languages": [
+        "script"
+      ],
+      "pattern": "\\.propTypes\\s*=",
+      "message": "React 19 no longer checks propTypes.",
+      "suggestion": "Use TypeScript (or another type checker) for prop types.",
+      "safety": "conditional",
+      "docs": "https://react.dev/blog/2024/04/25/react-19-upgrade-guide"
+    },
+    {
+      "id": "LEAP577",
+      "kind": "text-pattern",
+      "languages": [
+        "script"
+      ],
+      "files": [
+        ".jsx",
+        ".tsx",
+        ".js"
+      ],
+      "pattern": "\\bref\\s*=\\s*[\\\"'][A-Za-z_]",
+      "message": "String refs were removed in React 19.",
+      "suggestion": "const inputRef = useRef(null); <input ref={inputRef} />",
+      "safety": "required",
+      "docs": "https://react.dev/blog/2024/04/25/react-19-upgrade-guide"
+    },
+    {
+      "id": "LEAP578",
+      "kind": "text-pattern",
+      "languages": [
+        "script"
+      ],
+      "pattern": "from\\s+['\\\"]react-dom/test-utils['\\\"]",
+      "message": "react-dom/test-utils was removed in React 19 (act moved to 'react').",
+      "suggestion": "import { act } from 'react'; use React Testing Library for the rest.",
+      "safety": "required",
+      "docs": "https://react.dev/blog/2024/04/25/react-19-upgrade-guide"
+    },
+    {
+      "id": "LEAP601",
+      "kind": "html-element",
+      "element": "script",
+      "when": {
+        "src": "^\\s*(?:https?:)?//"
+      },
+      "missing": "integrity",
+      "message": "External script without Subresource Integrity: a compromised CDN could run any code on your page.",
+      "suggestion": "Add integrity=\"sha384-...\" crossorigin=\"anonymous\", or serve the file yourself.",
+      "safety": "conditional",
+      "docs": "https://developer.mozilla.org/docs/Web/Security/Subresource_Integrity"
+    },
+    {
+      "id": "LEAP602",
+      "kind": "html-element",
+      "element": "link",
+      "when": {
+        "rel": "(?i)\\bstylesheet\\b",
+        "href": "^\\s*(?:https?:)?//"
+      },
+      "missing": "integrity",
+      "message": "External stylesheet without Subresource Integrity.",
+      "suggestion": "Add integrity=\"sha384-...\" crossorigin=\"anonymous\" for static CDN files, or serve the file yourself.",
+      "safety": "conditional",
+      "docs": "https://developer.mozilla.org/docs/Web/Security/Subresource_Integrity"
+    },
+    {
+      "id": "LEAP603",
+      "kind": "html-element",
+      "element": "script",
+      "when": {
+        "src": "(?i)^\\s*http://"
+      },
+      "message": "Script loaded over plain http: browsers block it on HTTPS pages (mixed content) and it can be tampered with.",
+      "suggestion": "Load it over https:// (or serve it yourself).",
+      "safety": "required",
+      "docs": "https://developer.mozilla.org/docs/Web/Security/Mixed_content"
+    },
+    {
+      "id": "LEAP604",
+      "kind": "html-element",
+      "element": "a",
+      "when": {
+        "href": "(?i)^\\s*javascript:"
+      },
+      "message": "javascript: URL in a link: blocked by a Content Security Policy and a common XSS vector.",
+      "suggestion": "Use a <button> with an event listener.",
+      "safety": "conditional",
+      "docs": "https://developer.mozilla.org/docs/Web/URI/Schemes/javascript"
+    },
+    {
+      "id": "LEAP605",
+      "kind": "text-pattern",
+      "languages": [
+        "razor"
+      ],
+      "pattern": "\\bHtml\\s*\\.\\s*Raw\\s*\\(",
+      "message": "Html.Raw writes HTML without encoding: if the value can contain user input, this is an XSS risk.",
+      "suggestion": "Output @value (encoded by default), or sanitize with an HTML sanitizer before Html.Raw.",
+      "safety": "conditional",
+      "docs": "https://learn.microsoft.com/aspnet/core/security/cross-site-scripting"
+    },
+    {
+      "id": "LEAP606",
+      "kind": "text-pattern",
+      "languages": [
+        "css"
+      ],
+      "pattern": "(?i)@import\\s+(?:url\\(\\s*)?[\\\"']?http://",
+      "message": "Stylesheet imported over plain http.",
+      "suggestion": "Use https://",
+      "safety": "required",
+      "docs": "https://developer.mozilla.org/docs/Web/Security/Mixed_content"
+    },
+    {
+      "id": "LEAP607",
+      "kind": "text-pattern",
+      "languages": [
+        "webforms",
+        "html"
+      ],
+      "pattern": "(?i)EnableViewStateMac\\s*=\\s*\\\"?false",
+      "message": "EnableViewStateMac=\"false\" lets attackers tamper with ViewState (remote code execution risk).",
+      "suggestion": "Remove the setting (ViewState MAC is always on since .NET 4.5.2).",
+      "safety": "required",
+      "docs": "https://learn.microsoft.com/troubleshoot/developer/webapps/aspnet/development/viewstate-mac-false"
+    },
+    {
+      "id": "LEAP608",
+      "kind": "html-element",
+      "element": "*",
+      "when": {
+        "ng-bind-html-unsafe": ""
+      },
+      "message": "ng-bind-html-unsafe was removed (AngularJS 1.2) because it allowed XSS.",
+      "suggestion": "Use ng-bind-html with $sanitize.",
+      "safety": "required",
+      "docs": "https://docs.angularjs.org/api/ng/directive/ngBindHtml"
+    },
+    {
+      "id": "LEAP609",
+      "kind": "text-pattern",
+      "languages": [
+        "script"
+      ],
+      "pattern": "\\bbypassSecurityTrust(?:Html|Script|Style|Url|ResourceUrl)\\s*\\(",
+      "message": "bypassSecurityTrust… turns off Angular's XSS protection for this value.",
+      "suggestion": "Only for values you fully control; sanitize anything that comes from users.",
+      "safety": "conditional",
+      "docs": "https://angular.dev/best-practices/security"
+    },
+    {
+      "id": "LEAP610",
+      "kind": "text-pattern",
+      "languages": [
+        "script"
+      ],
+      "pattern": "\\bdangerouslySetInnerHTML\\b",
+      "message": "dangerouslySetInnerHTML injects raw HTML: an XSS risk if the value can contain user input.",
+      "suggestion": "Render as text, or sanitize first (e.g. DOMPurify).",
+      "safety": "conditional",
+      "docs": "https://react.dev/reference/react-dom/components/common#dangerously-setting-the-inner-html"
+    },
+    {
+      "id": "LEAP611",
+      "kind": "text-pattern",
+      "languages": [
+        "script",
+        "html",
+        "razor",
+        "webforms"
+      ],
+      "pattern": "(?<![.\\w])eval\\s*\\(",
+      "message": "eval() runs arbitrary code and is blocked by a strict Content Security Policy.",
+      "suggestion": "Use JSON.parse for data, or a lookup table / function map.",
+      "safety": "conditional",
+      "docs": "https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/eval#never_use_direct_eval!"
+    },
+    {
+      "id": "LEAP612",
+      "kind": "text-pattern",
+      "languages": [
+        "script",
+        "html",
+        "razor",
+        "webforms"
+      ],
+      "pattern": "\\bdocument\\.write(?:ln)?\\s*\\(",
+      "message": "document.write is discouraged: browsers may block it and it can wipe the page.",
+      "suggestion": "Create elements with the DOM API.",
+      "safety": "conditional",
+      "docs": "https://developer.mozilla.org/docs/Web/API/Document/write"
+    },
+    {
+      "id": "LEAP613",
+      "kind": "text-pattern",
+      "languages": [
+        "script",
+        "html",
+        "razor",
+        "webforms"
+      ],
+      "pattern": "\\.innerHTML\\s*\\+?=(?!=)",
+      "message": "Assigning innerHTML is an XSS sink if the value can contain user input.",
+      "suggestion": "Use textContent for text, or sanitize HTML first.",
+      "safety": "conditional",
+      "docs": "https://developer.mozilla.org/docs/Web/API/Element/innerHTML#security_considerations"
+    },
+    {
+      "id": "LEAP614",
+      "kind": "text-pattern",
+      "languages": [
+        "csharp"
+      ],
+      "pattern": "\\bnew\\s+SqlCommand\\s*\\(\\s*(?:\\$@?\\\"|@\\$\\\"|\\\"[^\\\"\\r\\n]*\\\"\\s*\\+)",
+      "message": "SQL command built from strings: SQL injection risk if any part comes from input.",
+      "suggestion": "Use parameters: cmd.Parameters.AddWithValue(\"@id\", id) (or Dapper / EF Core parameters).",
+      "safety": "conditional",
+      "docs": "https://learn.microsoft.com/sql/relational-databases/security/sql-injection",
+      "before": "var cmd = new SqlCommand(\"SELECT * FROM Orders WHERE Id=\" + id, cn);",
+      "after": "var cmd = new SqlCommand(\"SELECT * FROM Orders WHERE Id=@id\", cn);\ncmd.Parameters.AddWithValue(\"@id\", id);"
+    },
+    {
+      "id": "LEAP615",
+      "kind": "text-pattern",
+      "languages": [
+        "csharp"
+      ],
+      "pattern": "\\b(?:FromSqlRaw|ExecuteSqlRaw(?:Async)?)\\s*\\(\\s*\\$",
+      "message": "FromSqlRaw with an interpolated string does not parameterize: SQL injection risk.",
+      "suggestion": "Use FromSql($\"...\") / FromSqlInterpolated, which turn values into parameters.",
+      "safety": "required",
+      "docs": "https://learn.microsoft.com/ef/core/querying/sql-queries#passing-parameters"
+    },
+    {
+      "id": "LEAP616",
+      "kind": "text-pattern",
+      "languages": [
+        "sql"
+      ],
+      "pattern": "(?i)\\bEXEC(?:UTE)?\\s*\\(\\s*@",
+      "message": "EXEC(@sql) runs dynamic SQL without parameters: SQL injection risk.",
+      "suggestion": "EXEC sp_executesql @sql, N'@id int', @id = @id;",
+      "safety": "conditional",
+      "docs": "https://learn.microsoft.com/sql/relational-databases/system-stored-procedures/sp-executesql-transact-sql"
+    },
+    {
+      "id": "LEAP617",
+      "kind": "text-pattern",
+      "languages": [
+        "sql"
+      ],
+      "pattern": "(?i)\\bxp_cmdshell\\b",
+      "message": "xp_cmdshell runs operating-system commands from SQL Server.",
+      "suggestion": "Move OS work to an application or SQL Agent job with least privilege; keep xp_cmdshell disabled.",
+      "safety": "required",
+      "docs": "https://learn.microsoft.com/sql/relational-databases/system-stored-procedures/xp-cmdshell-transact-sql"
+    },
+    {
+      "id": "LEAP701",
+      "kind": "text-pattern",
+      "languages": [
+        "sql"
+      ],
+      "pattern": "(?im)(?<=[\\w\\]\\\"]\\s+)(?:ntext|text|image)\\b(?=\\s*(?:,|\\)|NULL\\b|NOT\\b|$))",
+      "message": "text / ntext / image data types are deprecated.",
+      "suggestion": "Use varchar(max), nvarchar(max) or varbinary(max).",
+      "safety": "conditional",
+      "docs": "https://learn.microsoft.com/sql/t-sql/data-types/ntext-text-and-image-transact-sql"
+    },
+    {
+      "id": "LEAP702",
+      "kind": "text-pattern",
+      "languages": [
+        "sql"
+      ],
+      "pattern": "(?i)\\bWHERE\\b[^;]*?\\s(?:\\*=|=\\*)\\s",
+      "message": "Old outer join syntax (*= / =*) is not supported (compatibility level 90+).",
+      "suggestion": "Use LEFT / RIGHT OUTER JOIN ... ON ...",
+      "safety": "required",
+      "docs": "https://learn.microsoft.com/sql/database-engine/discontinued-database-engine-functionality-in-sql-server"
+    },
+    {
+      "id": "LEAP703",
+      "kind": "text-pattern",
+      "languages": [
+        "sql"
+      ],
+      "pattern": "(?i)\\bRAISERROR\\s+\\d+",
+      "message": "RAISERROR without parentheses (RAISERROR 50001 'msg') was removed in SQL Server 2012.",
+      "suggestion": "THROW 50001, 'msg', 1;  or  RAISERROR('msg', 16, 1);",
+      "safety": "required",
+      "docs": "https://learn.microsoft.com/sql/database-engine/discontinued-database-engine-functionality-in-sql-server"
+    },
+    {
+      "id": "LEAP704",
+      "kind": "text-pattern",
+      "languages": [
+        "sql"
+      ],
+      "pattern": "(?i)\\bSET\\s+ROWCOUNT\\s+(?!0\\b)",
+      "message": "SET ROWCOUNT is deprecated for INSERT, UPDATE and DELETE.",
+      "suggestion": "Use TOP (n) in the statement.",
+      "safety": "conditional",
+      "docs": "https://learn.microsoft.com/sql/database-engine/deprecated-database-engine-features-in-sql-server-2022"
+    },
+    {
+      "id": "LEAP705",
+      "kind": "text-pattern",
+      "languages": [
+        "sql"
+      ],
+      "pattern": "(?i)\\bCOMPUTE\\s+(?:SUM|AVG|COUNT|MIN|MAX|STDEV|VAR)\\s*\\(",
+      "message": "COMPUTE / COMPUTE BY was removed in SQL Server 2012.",
+      "suggestion": "Use GROUP BY ... WITH ROLLUP or GROUPING SETS.",
+      "safety": "required",
+      "docs": "https://learn.microsoft.com/sql/database-engine/discontinued-database-engine-functionality-in-sql-server"
+    },
+    {
+      "id": "LEAP706",
+      "kind": "text-pattern",
+      "languages": [
+        "sql"
+      ],
+      "pattern": "(?i)\\bFROM\\s+[\\w.\\[\\]]+(?:\\s+(?:AS\\s+)?(?!WITH\\b)\\w+)?\\s+\\(\\s*NOLOCK\\s*\\)",
+      "message": "Table hint without WITH, e.g. FROM t (NOLOCK), is deprecated.",
+      "suggestion": "FROM t WITH (NOLOCK) — and check whether NOLOCK (dirty reads) is really wanted.",
+      "safety": "conditional",
+      "docs": "https://learn.microsoft.com/sql/t-sql/queries/hints-transact-sql-table"
+    },
+    {
+      "id": "LEAP707",
+      "kind": "text-pattern",
+      "languages": [
+        "sql"
+      ],
+      "pattern": "(?i)\\bsp_(?:addlogin|adduser|droplogin|dropuser|grantlogin|revokelogin|password|dboption|addgroup|changegroup)\\b",
+      "message": "Deprecated security / database procedure.",
+      "suggestion": "Use CREATE/ALTER/DROP LOGIN, CREATE/DROP USER, ALTER ROLE or ALTER DATABASE.",
+      "safety": "required",
+      "docs": "https://learn.microsoft.com/sql/database-engine/deprecated-database-engine-features-in-sql-server-2022"
+    },
+    {
+      "id": "LEAP708",
+      "kind": "text-pattern",
+      "languages": [
+        "sql"
+      ],
+      "pattern": "(?i)\\bDBCC\\s+(?:DBREINDEX|INDEXDEFRAG|SHOWCONTIG)\\b",
+      "message": "DBCC DBREINDEX / INDEXDEFRAG / SHOWCONTIG are deprecated.",
+      "suggestion": "ALTER INDEX ... REBUILD / REORGANIZE; sys.dm_db_index_physical_stats.",
+      "safety": "conditional",
+      "docs": "https://learn.microsoft.com/sql/database-engine/deprecated-database-engine-features-in-sql-server-2022"
+    },
+    {
+      "id": "LEAP709",
+      "kind": "text-pattern",
+      "languages": [
+        "sql"
+      ],
+      "pattern": "(?i)\\bGROUP\\s+BY\\s+ALL\\b",
+      "message": "GROUP BY ALL is deprecated.",
+      "suggestion": "Use GROUP BY with a UNION or CASE to include empty groups.",
+      "safety": "conditional",
+      "docs": "https://learn.microsoft.com/sql/database-engine/deprecated-database-engine-features-in-sql-server-2022"
+    },
+    {
+      "id": "LEAP710",
+      "kind": "text-pattern",
+      "languages": [
+        "sql"
+      ],
+      "pattern": "(?i)\\bFASTFIRSTROW\\b",
+      "message": "The FASTFIRSTROW hint was removed.",
+      "suggestion": "OPTION (FAST 1)",
+      "safety": "required",
+      "docs": "https://learn.microsoft.com/sql/database-engine/discontinued-database-engine-functionality-in-sql-server"
+    },
+    {
+      "id": "LEAP711",
+      "kind": "text-pattern",
+      "languages": [
+        "sql"
+      ],
+      "pattern": "(?i)\\bSET\\s+ANSI_NULLS\\s+OFF\\b",
+      "message": "SET ANSI_NULLS OFF is deprecated and will become an error.",
+      "suggestion": "Use SET ANSI_NULLS ON and compare with IS NULL / IS NOT NULL.",
+      "safety": "behaviour-change",
+      "docs": "https://learn.microsoft.com/sql/database-engine/deprecated-database-engine-features-in-sql-server-2022"
+    },
+    {
+      "id": "LEAP712",
+      "kind": "text-pattern",
+      "languages": [
+        "sql"
+      ],
+      "pattern": "(?i)::\\s*fn_\\w+",
+      "message": "The ::fn_ syntax for system functions is deprecated.",
+      "suggestion": "Use sys.fn_... instead.",
+      "safety": "equivalent",
+      "docs": "https://learn.microsoft.com/sql/database-engine/deprecated-database-engine-features-in-sql-server-2022"
+    }
+  ]
+}

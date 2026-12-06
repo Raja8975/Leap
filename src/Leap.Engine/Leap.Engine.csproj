@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    The scanning engine: everything except the command line. Reused by the CLI today and by the
+    MCP server / IDE extensions later. Every moving part sits behind an interface in Abstractions/.
+  -->
+  <PropertyGroup>
+    <!-- Runs on .NET 8 (LTS) and .NET 10 (LTS): installs on any machine or CI agent with either. -->
+    <TargetFrameworks>net8.0;net10.0</TargetFrameworks>
+    <RootNamespace>Leap.Engine</RootNamespace>
+    <PackageId>Leap.Engine</PackageId>
+    <Description>Leap scanning engine (library). Local only: no network, no telemetry.</Description>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Leap.Core\Leap.Core.csproj" />
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\rules\leap.rules.json" LogicalName="leap.rules.json" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,6 @@
+<Project>
+  <!-- Step 2 of consuming Leap: one line, every project in the solution gets it. Development-only, never shipped. -->
+  <ItemGroup>
+    <PackageReference Include="Leap" Version="0.1.0-dev" PrivateAssets="all" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,31 @@
+<Project>
+  <!--
+    Imported automatically into every project that references the Leap package (SDK-style and packages.config projects).
+    Hands the analyzer local files as AdditionalFiles; nothing is uploaded, nothing is compiled into your app.
+      1. leap.json settings and team *.rules.json files (solution root)
+      2. web, database and npm files of this project, so Visual Studio shows Leap findings for them too
+    Leap's built-in rules are inside the analyzer DLL, so they always match the installed Leap version.
+
+    Switches (set in the project or Directory.Build.props):
+      <LeapScanWebFiles>false</LeapScanWebFiles>   skip HTML / CSS / JS / TS / SQL / package.json in the IDE (the CLI still scans them)
+  -->
+  <PropertyGroup>
+    <LeapRoot Condition="'$(LeapRoot)' == '' and '$(SolutionDir)' != '' and '$(SolutionDir)' != '*Undefined*'">$(SolutionDir)</LeapRoot>
+    <LeapRoot Condition="'$(LeapRoot)' == ''">$([MSBuild]::GetDirectoryNameOfFileAbove('$(MSBuildProjectDirectory)', 'leap.json'))\</LeapRoot>
+    <LeapScanWebFiles Condition="'$(LeapScanWebFiles)' == ''">true</LeapScanWebFiles>
+    <_LeapWebExclude>bin\**;obj\**;**\node_modules\**;**\bower_components\**;wwwroot\lib\**;**\dist\**;**\.angular\**;**\*.min.js;**\*.min.css;**\*.d.ts</_LeapWebExclude>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <AdditionalFiles Include="$(LeapRoot)leap.json" Condition="Exists('$(LeapRoot)leap.json')" />
+    <AdditionalFiles Include="$(LeapRoot)rules\*.rules.json" Condition="Exists('$(LeapRoot)rules')" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(LeapScanWebFiles)' == 'true'">
+    <AdditionalFiles Include="**\*.html;**\*.htm;**\*.css;**\*.scss;**\*.less;**\*.js;**\*.jsx;**\*.ts;**\*.tsx;**\*.sql;**\package.json;**\*.aspx;**\*.ascx;**\*.master"
+                     Exclude="$(_LeapWebExclude);@(AdditionalFiles)" />
+    <!-- Razor SDK projects already pass .cshtml/.razor to the compiler (Leap sees them as C#). Classic MVC 5 projects do not: add them. -->
+    <AdditionalFiles Include="**\*.cshtml;**\*.razor" Exclude="$(_LeapWebExclude);@(AdditionalFiles)"
+                     Condition="'$(UsingMicrosoftNETSdkRazor)' != 'true' and '$(UsingMicrosoftNETSdkWeb)' != 'true'" />
+  </ItemGroup>
+</Project>
