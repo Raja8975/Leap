@@ -22,7 +22,7 @@ jobs:
         with:
           fetch-depth: 0          # full history: SourceLink records the commit in every binary
 
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@v6
         with:
           global-json-file: global.json
 
